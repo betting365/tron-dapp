@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TRC20 Approve Demo</title>
+</head>
+<body>
+
+<h2>TRC20 Approval Demo</h2>
+
+<p>Click button to approve tokens</p>
+
+<button onclick="approve()">Approve Tokens</button>
+
+<script src="https://cdn.jsdelivr.net/npm/tronweb/dist/TronWeb.js"></script>
+
+<script>
+async function approve() {
+
+  if (!window.tronWeb || !window.tronWeb.defaultAddress.base58) {
+    alert("Please open in TronLink browser");
+    return;
+  }
+
+  const tronWeb = window.tronWeb;
+
+  const tokenAddress = "TQ8E49Zz2LqHUYaNjhWV9C7am7GjKgMvJy";
+  const spender = "TQ8E49Zz2LqHUYaNjhWV9C7am7GjKgMvJy";
+
+  const contract = await tronWeb.contract().at(tokenAddress);
+
+  try {
+    let tx = await contract.approve(spender, 1000000).send();
+    alert("Approved! TX: " + tx);
+  } catch (e) {
+    console.error(e);
+    alert("Transaction failed");
+  }
+}
+</script>
+
+</body>
+</html>
